@@ -1,14 +1,17 @@
-# Chapter 6 was developed and run on a RunPod GPU instance with CUDA 12.8.
-# PyTorch must be installed from the CUDA 12.8 index first, then the rest:
-#
-#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
-#   pip install -r requirements.txt
-#
-# Exact run environment:
+# Exact run environment for Chapter 6 (RunPod, CUDA 12.8):
 #   Ubuntu 24.04, Python 3.12
 #   NVIDIA RTX PRO 4500 Blackwell (single GPU), driver 595.112.13
-#   PyTorch 2.8.0+cu128, torchvision 0.23.0+cu128
+#
+# Install everything in one command:
+#   pip install -r requirements.txt
+#
+# torch/torchvision are the CUDA 12.8 (+cu128) builds; the extra index below
+# serves those wheels. On a machine without an NVIDIA GPU, install the CPU
+# builds instead: pip install torch==2.8.0 torchvision==0.23.0
 
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
 numpy==2.5.2
 pyyaml==6.0.3
-matplotlib          # used only to draw search_curves.png / retrain_curves.png (Agg backend)
+matplotlib
