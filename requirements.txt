@@ -1,7 +1,14 @@
-# Install torch/torchvision separately first with the CUDA-specific command below,
-# GPU (NVIDIA RTX 3060, CUDA 13.0 driver):
-#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
-numpy
-pyyaml
-tqdm
-matplotlib
+# Chapter 6 was developed and run on a RunPod GPU instance with CUDA 12.8.
+# PyTorch must be installed from the CUDA 12.8 index first, then the rest:
+#
+#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
+#
+# Exact run environment:
+#   Ubuntu 24.04, Python 3.12
+#   NVIDIA RTX PRO 4500 Blackwell (single GPU), driver 595.112.13
+#   PyTorch 2.8.0+cu128, torchvision 0.23.0+cu128
+
+numpy==2.5.2
+pyyaml==6.0.3
+matplotlib          # used only to draw search_curves.png / retrain_curves.png (Agg backend)
